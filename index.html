@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexLib | Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icon library (Lucide icons via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Header -->
+        <header>
+            <div class="logo" id="logo_btn">NexLib</div>
+            <div class="flex-center gap-4">
+                <button class="btn btn-secondary" id="theme_toggle" title="Toggle Theme">
+                    <i data-lucide="moon" id="theme_icon"></i>
+                </button>
+                <nav id="nav_links" class="hidden">
+                    <span id="user_display" class="text-muted mr-4"></span>
+                    <button class="btn btn-secondary" id="logout_btn">Logout</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="view_container">
+            
+            <!-- Landing View -->
+            <section id="landing_view" class="view auth-container active">
+                <div class="auth-card glass text-center">
+                    <h1 class="mb-8">Welcome to <span class="logo">NexLib</span></h1>
+                    <p class="text-muted mb-8">Efficient, modern, and simple library management at your fingertips.</p>
+                    <div class="flex-col gap-4">
+                        <button class="btn btn-primary btn-full" onclick="switchView('login_admin_view')">Login as Admin</button>
+                        <button class="btn btn-secondary btn-full mt-4" onclick="switchView('login_user_view')">Login as User</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Login View -->
+            <section id="login_admin_view" class="view auth-container">
+                <div class="auth-card glass">
+                    <button class="btn btn-secondary mb-8" onclick="switchView('landing_view')">← Back</button>
+                    <h2>Admin Authentication</h2>
+                    <form id="admin_login_form">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="admin_username" required placeholder="admin">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="admin_password" required placeholder="admin123">
+                        </div>
+                        <p id="admin_error" class="text-danger mb-4 hidden">Invalid credentials</p>
+                        <button type="submit" class="btn btn-primary btn-full">Sign In as Admin</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- User Login View -->
+            <section id="login_user_view" class="view auth-container">
+                <div class="auth-card glass">
+                    <button class="btn btn-secondary mb-8" onclick="switchView('landing_view')">← Back</button>
+                    <h2>User Sign In</h2>
+                    <form id="user_login_form">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="login_username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="login_password" required>
+                        </div>
+                        <p id="login_error" class="text-danger mb-4 hidden">Invalid username or password</p>
+                        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                        <p class="text-center mt-4">New here? <a href="#" onclick="switchView('signup_user_view')" style="color: var(--primary)">Create an account</a></p>
+                    </form>
+                </div>
+            </section>
+
+            <!-- User Sign Up View -->
+            <section id="signup_user_view" class="view auth-container">
+                <div class="auth-card glass">
+                    <button class="btn btn-secondary mb-8" onclick="switchView('login_user_view')">← Back</button>
+                    <h2>Create User Account</h2>
+                    <form id="user_signup_form">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="signup_username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="signup_password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" id="signup_confirm" required>
+                        </div>
+                        <p id="signup_error" class="text-danger mb-4 hidden"></p>
+                        <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Admin Dashboard -->
+            <section id="admin_dashboard_view" class="view">
+                <div class="flex-between mb-8">
+                    <h1>Admin Dashboard</h1>
+                    <button class="btn btn-primary" id="add_book_btn">+ Add New Book</button>
+                </div>
+
+                <!-- Stats Summary -->
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <p class="stat-label">Total Books</p>
+                        <p class="stat-value" id="stat_total">0</p>
+                    </div>
+                    <div class="stat-card glass">
+                        <p class="stat-label">Borrowed</p>
+                        <p class="stat-value" id="stat_borrowed">0</p>
+                    </div>
+                    <div class="stat-card glass">
+                        <p class="stat-label">Available</p>
+                        <p class="stat-value" id="stat_available">0</p>
+                    </div>
+                </div>
+
+                <!-- Book Inventory Control -->
+                <div class="mb-8 flex-between">
+                    <h2>Manage Inventory</h2>
+                    <input type="text" id="admin_search" placeholder="Search by title or author..." style="max-width: 300px;">
+                </div>
+
+                <div class="book-grid" id="admin_book_list">
+                    <!-- Books dynamically injected here -->
+                </div>
+
+                <!-- Borrowing Logs -->
+                <div class="mt-8">
+                    <h2>Borrowing Logs</h2>
+                    <div class="table-container glass">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Book Title</th>
+                                    <th>Borrowed By</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="borrowing_logs_table">
+                                <!-- Logs injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Dashboard -->
+            <section id="user_dashboard_view" class="view">
+                <div class="mb-8">
+                    <h1>Welcome, <span id="user_greeting">User</span></h1>
+                    <div id="near_deadline_alert" class="hidden" style="margin-top: 1rem; padding: 1rem; background: rgba(245, 158, 11, 0.2); color: var(--warning); border-radius: 8px; border: 1px solid var(--warning);">
+                        ⚠️ <strong>Reminder:</strong> You have books due soon!
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <p class="stat-label">My Borrowed Books</p>
+                        <p class="stat-value" id="user_borrowed_count">0/3</p>
+                    </div>
+                </div>
+
+                <div class="mb-8 flex-between flex-wrap gap-4">
+                    <div class="flex-wrap gap-2">
+                        <button class="btn btn-secondary active_filter" id="filter_all">All Books</button>
+                        <button class="btn btn-secondary" id="filter_available">Available Only</button>
+                        <button class="btn btn-secondary" id="filter_mine">My Books</button>
+                        <select id="category_filter" class="btn btn-secondary" style="width: auto; padding-right: 2rem;">
+                            <option value="all">All Categories</option>
+                            <option value="Science Fiction">Science Fiction</option>
+                            <option value="History">History</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Non Fiction">Non Fiction</option>
+                        </select>
+                    </div>
+                    <input type="text" id="user_search" placeholder="Search for a book..." style="max-width: 300px;">
+                </div>
+
+                <div class="book-grid" id="user_book_list">
+                    <!-- Books dynamically injected here -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="book_modal_overlay">
+        <div class="modal glass">
+            <h2 id="modal_title">Add New Book</h2>
+            <form id="book_form" class="mt-4">
+                <input type="hidden" id="edit_book_id">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="book_title" required>
+                </div>
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" id="book_author" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="book_category" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="Science Fiction">Science Fiction</option>
+                        <option value="History">History</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Non Fiction">Non Fiction</option>
+                    </select>
+                </div>
+                <div class="flex-col gap-4">
+                    <button type="submit" class="btn btn-primary btn-full">Save Book</button>
+                    <button type="button" class="btn btn-secondary btn-full mt-4" id="close_modal_btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
